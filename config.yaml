@@ -1,0 +1,196 @@
+scripts:
+  gen_road_profile_ISO_8608.py:
+    description: "Generatore di profilo stradale ISO 8608"
+    params:
+      length:
+        label: "Lunghezza totale del profilo (m)."
+        default: "100"
+      steps:
+        label: "Numero di step in cui suddividere il profilo."
+        default: "10000"
+      iso:
+        label: "Classe ISO del profilo (A–F)."
+        default: "F"
+  sym_fixed_viscosity.py:
+    description: |
+      Simulazione sospensione passiva con valori statici
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "250"
+      delta:
+        label: "Delta [m]"
+        default: "0.2"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "15000"
+      damper:
+        label: "Smorzatore [Ns/m]"
+        default: "1650"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@"
+  sym_fixed_viscosity_v2.py:
+    description: |
+      Simulazione sospensione passiva con valori statici
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "375"
+      delta:
+        label: "Delta [m]"
+        default: "0.35"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "20000"
+      damper:
+        label: "Smorzatore [Ns/m]"
+        default: "2000"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@"
+  sym_best_viscosity_v2.py:
+    description: |
+      Simulazione sospensione attiva con loop su range viscosità
+      La viscosità migliore è quella che minimizza l'accellerazione della cabina
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "375"
+      delta:
+        label: "Delta [m]"
+        default: "0.35"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "20000"
+      damper_min:
+        label: "Smorzatore minimo [Ns/m]"
+        default: "900"
+      damper_max:
+        label: "Smorzatore massimo [Ns/m]"
+        default: "2300"
+      damper_fragm:
+        label: "Frazionamento smorzatore"
+        default: "80"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@"
+  sym_best_viscosity_v3.py:
+    description: |
+      Simulazione sospensione attiva con test su un range di viscosità possibili
+      La viscosità migliore è determianata da una fattore che pondera:
+      - l'accellerazione (peso 0.x) 
+      - lo spostamento della cabina (peso 0.y)
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "375"
+      delta:
+        label: "Delta [m]"
+        default: "0.35"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "20000"
+      damper_min:
+        label: "Smorzatore minimo [Ns/m]"
+        default: "1500"
+      damper_max:
+        label: "Smorzatore massimo [Ns/m]"
+        default: "2500"
+      damper_fragm:
+        label: "Frazionamento smorzatore"
+        default: "100"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@" 
+  sym_best_viscosity_v4.py:
+    description: |
+      Simulazione sospensione attiva con test su un range di viscosità possibili
+      La viscosità migliore è determianata da una fattore che pondera:
+      - l'accellerazione (peso 0.x) 
+      - lo spostamento della cabina (peso 0.y)
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "375"
+      delta:
+        label: "Delta [m]"
+        default: "0.35"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "20000"
+      damper_min:
+        label: "Smorzatore minimo [Ns/m]"
+        default: "1500"
+      damper_max:
+        label: "Smorzatore massimo [Ns/m]"
+        default: "2500"
+      damper_fragm:
+        label: "Frazionamento smorzatore"
+        default: "100"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@" 
+  sym_DRL_PPO__Reward_basic.py:
+    description: |
+      Simulazione sospensione attiva con Deep Reinforcement Learning
+      La funzione di Reward premia solo la riduzione dell'accellerazione
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "375"
+      delta:
+        label: "Delta [m]"
+        default: "0.35"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "20000"
+      damper_min:
+        label: "Smorzatore minimo [Ns/m]"
+        default: "1500"
+      damper_max:
+        label: "Smorzatore massimo [Ns/m]"
+        default: "2000"
+      damper_fragm:
+        label: "Frazionamento smorzatore"
+        default: "100"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@" 
+  sym_DRL_PPO__Reward_P.py:
+    description: |
+      Simulazione sospensione attiva con Deep Reinforcement Learning - PPO
+      (PPO = Proximal Policy Optimization)
+      La funzione di Reward premia in modo ponderato..
+    params:
+      mass:
+        label: "Massa [kg]"
+        default: "375"
+      delta:
+        label: "Delta [m]"
+        default: "0.35"
+      spring:
+        label: "Costante molla [N/m]"
+        default: "20000"
+      damper_min:
+        label: "Smorzatore minimo [Ns/m]"
+        default: "1500"
+      damper_max:
+        label: "Smorzatore massimo [Ns/m]"
+        default: "2000"
+      damper_fragm:
+        label: "Frazionamento smorzatore"
+        default: "80"
+      input_csv:
+        label: "File CSV di input"
+        default: "@browse@" 
+  merge_csv_2col.py:
+    description: |
+      Script che combina due file sym_*.. per comparazione con visualizzatore web Plotly
+    params:
+      input_csv1:
+        label: "File CSV uno"
+        default: "@browse@" 
+      input_csv2:
+        label: "File CSV due"
+        default: "@browse@" 
